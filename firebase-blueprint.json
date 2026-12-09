@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, total coin balance, daily limit tracking, quiz counts, and arcade high scores.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in greeting and profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Total coin balance displayed in top-right badge."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Player level, starting at 1, incremented when 100 Temp Coins transfer, or reset to 0 by Admin."
+        },
+        "levelProgress": {
+          "type": "integer",
+          "description": "Progress (0-99) toward next level."
+        },
+        "tempBalance": {
+          "type": "integer",
+          "description": "Temporary game coin balance (+10 per full Rewarded Ad watched after 35s game timer)."
+        },
+        "dailyCoinsEarned": {
+          "type": "integer",
+          "description": "Total coins earned today across Quiz, Ads, and Rewards (max 2000 per day, resets at 12 AM)."
+        },
+        "dailyCoinsDate": {
+          "type": "string",
+          "description": "Local calendar date (YYYY-MM-DD) associated with dailyCoinsEarned."
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Number of completed 10-question quizzes."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Number of arcade mini-games completed."
+        },
+        "knifeRainBest": {
+          "type": "integer",
+          "description": "Highest score achieved in Knife Rain."
+        },
+        "ballBlastBest": {
+          "type": "integer",
+          "description": "Highest score achieved in Ball Blast."
+        },
+        "bubbleShooterBest": {
+          "type": "integer",
+          "description": "Highest score achieved in Bubble Shooter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) of latest update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "level",
+        "quizzesCompleted",
+        "gamesPlayed",
+        "knifeRainBest",
+        "ballBlastBest",
+        "bubbleShooterBest",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Server-managed admin membership marker document keyed by admin UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Admin role label."
+        }
+      }
+    },
+    "ActivityRecord": {
+      "title": "ActivityRecord",
+      "description": "History entry for a completed quiz or arcade mini-game session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Name of quiz or game played."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["quiz", "game"],
+          "description": "Whether this activity was a quiz or arcade game."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Score achieved in the session."
+        },
+        "maxScore": {
+          "type": "integer",
+          "description": "Maximum possible score (e.g., 10 for quizzes) or target score."
+        },
+        "coinsEarned": {
+          "type": "integer",
+          "description": "Coins awarded for this session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) of completion."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "score",
+        "maxScore",
+        "coinsEarned",
+        "createdAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification item for coin rewards, admin adjustments, and milestones.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification headline."
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification detail text."
+        },
+        "coinsDelta": {
+          "type": "integer",
+          "description": "Coins rewarded associated with this notification."
+        },
+        "readFlag": {
+          "type": "boolean",
+          "description": "Whether the user has read this notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when updated."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "message",
+        "coinsDelta",
+        "readFlag",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "Read-only admin role marker documents keyed by admin UID."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Authenticated user's Qz App profile, coin balance, daily limit tracking, and best scores."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/ActivityRecord"
+      },
+      "description": "User's completed quizzes and arcade mini-game sessions."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/AppNotification"
+      },
+      "description": "User's coin reward, admin deduction/reset, and game milestone notifications."
+    }
+  }
+}

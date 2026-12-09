@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="peach_bg">#FFFFF4EF</color>
+    <color name="peach_pink">#FFFF9A8B</color>
+    <color name="soft_orange">#FFFFB26B</color>
+    <color name="soft_brown">#FF4A2C2C</color>
+    <color name="black">#FF4A2C2C</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

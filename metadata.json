@@ -1,0 +1,6 @@
+{
+  "name": "Qz App",
+  "description": "A clean quiz and arcade mini-game hub with coin rewards, Knowledge and Technology quizzes, and trending games like Knife Rain, Ball Blast, and Bubble Shooter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

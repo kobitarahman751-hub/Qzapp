@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Qz App</string>
+    <string name="welcome_title">Welcome To Qz App</string>
+    <string name="section_recommended_quizzes">Recommended Quiz Games</string>
+    <string name="section_trending_games">Trending Games</string>
+    <string name="quiz_knowledge">Knowledge</string>
+    <string name="quiz_knowledge_reward">You will get 50 coins</string>
+    <string name="quiz_technology">Technology</string>
+    <string name="quiz_technology_reward">You will get 25 coins</string>
+    <string name="game_knife_rain">Knife Rain</string>
+    <string name="game_ball_blast">Ball Blast</string>
+    <string name="game_bubble_shooter">Bubble Shooter</string>
+    <string name="game_more">More</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile">Profile</string>
+    <string name="cd_coins">Coin balance</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="contact_admin">Contact Admin</string>
+    <string name="contact_admin_subtitle">Message us on Telegram (@qzapp128)</string>
+    <string name="admin_panel_title">Admin Panel</string>
+    <string name="admin_panel_subtitle">Search users, deduct coins, or reset level</string>
+    <string name="admin_search_hint">Enter User ID</string>
+    <string name="admin_search_button">Search User</string>
+    <string name="admin_deduct_hint">Amount to deduct (e.g. 10000)</string>
+    <string name="admin_deduct_button">Deduct Coins</string>
+    <string name="admin_reset_level_button">Reset Level (Make Level 0)</string>
+</resources>
