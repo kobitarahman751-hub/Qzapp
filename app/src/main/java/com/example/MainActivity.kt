@@ -73,7 +73,7 @@ private object QzRoutes {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        UnityAdsManager.initialize(applicationContext)
+        //UnityAdsManager.initialize(applicationContext)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(
                 android.graphics.Color.TRANSPARENT,
